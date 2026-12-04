@@ -15,33 +15,48 @@
   --color-cta: var(--cta);
   --color-cta-ink: var(--cta-ink);
   --color-ok: var(--ok);
+  --color-surface: var(--surface);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-focus: var(--focus);
 }
 
 :root {
-  --canvas: #fafafa;
-  --ink: #000;
+  /* Wellermann Design System v0.1 (tokens.json) — Site-Aliase */
+  --canvas: #FAFAFA;
+  --surface: #FFFFFF;
+  --tint: #F1F1F1;
+  --ink: #111111;
   --steel: #414141;
-  --smoke: #737373;
-  --stone: #c1c1c1;
-  --rule: #dcdcdc;
-  --tint: #f1f1f1;
-  --link: #0b6ec5;
-  --cta: #f35815;
-  --cta-ink: #000;
-  --ok: #1a8a44;
+  --smoke: #666666;
+  --rule: #DCDCDC;
+  --stone: #AFAFAF;
+  --link: #0B6EC5;
+  --focus: #0B6EC5;
+  --cta: #F35815;
+  --cta-ink: #000000;
+  --ok: #16743C;
+  --warning: #865B00;
+  --danger: #B42318;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --canvas: #0e0e0e;
-  --ink: #fafafa;
-  --steel: #c9c9c9;
-  --smoke: #8f8f8f;
-  --stone: #4a4a4a;
-  --rule: #262626;
-  --tint: #161616;
-  --link: #4aa3f0;
-  --ok: #3cc46f;
+  --canvas: #101112;
+  --surface: #17191A;
+  --tint: #202223;
+  --ink: #FAFAFA;
+  --steel: #D0D2D3;
+  --smoke: #B5B7B9;
+  --rule: #353839;
+  --stone: #64696B;
+  --link: #75B7FF;
+  --focus: #75B7FF;
+  --cta: #F35815;
+  --cta-ink: #000000;
+  --ok: #4ACB84;
+  --warning: #F0BB58;
+  --danger: #FF796F;
   color-scheme: dark;
 }
 

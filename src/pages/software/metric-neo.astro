@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Logo from "../../assets/images/metric-neo-logo.svg";
+
+const metadata = {
+  title: "Metric Neo — Offline-Chronograph-Plattform",
+  description:
+    "Metric Neo: Offline-first Desktop-App für LMBR-Chronographen (RS232) mit Inventar-Verwaltung, Session-Statistiken und JSON-Audit-Trail. Go + Wails v3 + Vue + Wellermann Design System. MIT-Lizenz.",
+};
+
+const features = [
+  ["Chronograph-Anbindung", "Auto-Discovery von LMBR-Chronographen via RS232/USB, Auto-Record direkt in die Sitzung. Manuelle Eingabe ebenso möglich."],
+  ["Inventar-Verwaltung", "Profile (Waffe/Bogen), Projektile mit ballistischem Koeffizienten und Optiken als Stammdaten — mit Snapshot pro Sitzung."],
+  ["Sessions & Audit-Trail", "Jede Sitzung speichert Deep-Copy-Snapshots von Waffe und Munition. Nachträgliche Stammdaten-Änderungen verfälschen keine Historie. Speicher: menschenlesbares JSON."],
+  ["Statistiken", "Ø-Geschwindigkeit, kinetische Energie, Standardabweichung, Extreme Spread, Min/Max — nur gültige Schüsse zählen."],
+  ["Ballistik-Rechner (in Arbeit)", "Trajektorie mit Drop, Winddrift und Click-Werten (MOA/cm auf 100 m) — direkt aus der gemessenen v0 einer Session. Konzept: ADR 004."],
+  ["Offline First / Air-Gap", "Keine Cloud, kein Telemetrie, keine CDN-Abhängigkeiten. Volle Kontrolle über die eigenen Messdaten."],
+];
+
+const stack = ["Go 1.26", "Wails v3", "Vue 3", "Vuetify0 (headless)", "Wellermann Design System", "JSON-Dateien", "RS232 (go.bug.st/serial)"];
+---
+
+<BaseLayout {metadata}>
+  <section class="relative overflow-hidden border-b border-rule">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="frame relative px-6 py-18 lg:py-24 max-md:px-5 max-md:py-14">
+      <p class="label"><b>[01]</b> Open Source Software</p>
+      <div class="mt-5 flex items-center gap-4">
+        <img src={Logo.src} alt="Metric Neo Logo" class="h-14 w-14" />
+        <h1 class="text-[clamp(38px,5.5vw,64px)] font-bold leading-[1.02] tracking-[-.05em]">
+          Metric<span class="text-cta">Neo</span>
+        </h1>
+      </div>
+      <p class="mt-6 max-w-[62ch] text-[16px] leading-7 text-steel">
+        Plattform für ballistische Messdaten am Schießstand: LMBR-Chronograph per RS232 auslesen,
+        mit Inventar verknüpfen und revisionssicher als JSON archivieren. Entwickelt für Linux —
+        läuft aber auch unter Windows.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="https://github.com/dwellermann/metric-neo/releases/latest" target="_blank" rel="noopener noreferrer">Download <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="https://github.com/dwellermann/metric-neo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="mt-5 text-[13px] text-smoke">MIT-Lizenz · Windows (.exe) · Ubuntu/Debian (.deb) · Fedora (.rpm) · Arch (.pkg.tar.zst)</p>
+    </div>
+  </section>
+
+  <section class="frame px-6 py-14 max-md:px-5 max-md:py-12">
+    <p class="label"><b>[02]</b> Funktionen</p>
+    <h2 class="mt-4 max-w-[24ch] text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.05] tracking-[-.04em]">Messdaten, die man versteht.</h2>
+    <div class="mt-10 grid gap-px border border-rule bg-rule md:grid-cols-2">
+      {features.map(([title, desc]) => (
+        <div class="bg-canvas p-6">
+          <h3 class="text-[15px] font-bold text-ink">{title}</h3>
+          <p class="mt-2 text-[14px] leading-6 text-steel">{desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="frame px-6 pb-16 max-md:px-5 max-md:pb-12">
+    <p class="label"><b>[03]</b> Technik</p>
+    <h2 class="mt-4 max-w-[24ch] text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.05] tracking-[-.04em]">Go, Wails v3, Wellermann-Design.</h2>
+    <p class="mt-6 max-w-[68ch] leading-7 text-steel">
+      Desktop-App mit Go-Backend und Web-Frontend (Wails v3). Die UI baut auf Vuetify0 (headless)
+      und dem Wellermann Design System auf — gleiche Designsprache wie diese Website.
+      Daten liegen als JSON im vom Nutzer gewählten Verzeichnis.
+    </p>
+    <ul class="mt-6 flex flex-wrap gap-2">
+      {stack.map((t) => (
+        <li class="border border-rule bg-tint px-3 py-1 text-[12px] font-semibold text-ink">{t}</li>
+      ))}
+    </ul>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href="https://github.com/dwellermann/metric-neo" target="_blank" rel="noopener noreferrer">Repository ansehen <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost" href="https://github.com/dwellermann/metric-neo/tree/main/docs" target="_blank" rel="noopener noreferrer">Doku & ADRs <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>
