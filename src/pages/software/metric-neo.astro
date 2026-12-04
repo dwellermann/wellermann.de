@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Logo from "../../assets/images/metric-neo-logo.svg";
+import Schema from "../../components/seo/Schema.astro";
+import { siteConfig } from "../../config/site";
 
 const metadata = {
   title: "Metric Neo — Offline-Chronograph-Plattform",
@@ -8,71 +9,119 @@ const metadata = {
     "Metric Neo: Offline-first Desktop-App für LMBR-Chronographen (RS232) mit Inventar-Verwaltung, Session-Statistiken und JSON-Audit-Trail. Go + Wails v3 + Vue + Wellermann Design System. MIT-Lizenz.",
 };
 
-const features = [
-  ["Chronograph-Anbindung", "Auto-Discovery von LMBR-Chronographen via RS232/USB, Auto-Record direkt in die Sitzung. Manuelle Eingabe ebenso möglich."],
-  ["Inventar-Verwaltung", "Profile (Waffe/Bogen), Projektile mit ballistischem Koeffizienten und Optiken als Stammdaten — mit Snapshot pro Sitzung."],
-  ["Sessions & Audit-Trail", "Jede Sitzung speichert Deep-Copy-Snapshots von Waffe und Munition. Nachträgliche Stammdaten-Änderungen verfälschen keine Historie. Speicher: menschenlesbares JSON."],
-  ["Statistiken", "Ø-Geschwindigkeit, kinetische Energie, Standardabweichung, Extreme Spread, Min/Max — nur gültige Schüsse zählen."],
-  ["Ballistik-Rechner (in Arbeit)", "Trajektorie mit Drop, Winddrift und Click-Werten (MOA/cm auf 100 m) — direkt aus der gemessenen v0 einer Session. Konzept: ADR 004."],
-  ["Offline First / Air-Gap", "Keine Cloud, kein Telemetrie, keine CDN-Abhängigkeiten. Volle Kontrolle über die eigenen Messdaten."],
+const url = new URL(Astro.url.pathname, siteConfig.url).href;
+
+const toc = [
+  { slug: "funktionen", text: "Funktionen" },
+  { slug: "technik", text: "Technik & Design" },
+  { slug: "installation", text: "Installation" },
+  { slug: "build", text: "Build aus dem Quellcode" },
+  { slug: "roadmap", text: "Roadmap" },
 ];
 
-const stack = ["Go 1.26", "Wails v3", "Vue 3", "Vuetify0 (headless)", "Wellermann Design System", "JSON-Dateien", "RS232 (go.bug.st/serial)"];
+const functions = [
+  ["Chronograph-Anbindung", "Auto-Discovery von LMBR-Chronographen via RS232/USB, Auto-Record direkt in die Sitzung — oder manuelle Eingabe."],
+  ["Inventar-Verwaltung", "Profile (Waffe/Bogen), Projektile mit ballistischem Koeffizienten und Optiken als Stammdaten."],
+  ["Sessions & Audit-Trail", "Jede Sitzung speichert Deep-Copy-Snapshots von Waffe und Munition. Nachträgliche Stammdaten-Änderungen verfälschen keine Historie. Speicher: menschenlesbares JSON."],
+  ["Statistiken", "Ø-Geschwindigkeit, kinetische Energie, Standardabweichung, Extreme Spread, Min/Max — nur gültige Schüsse zählen."],
+  ["Offline First / Air-Gap", "Keine Cloud, keine Telemetrie, keine CDN-Abhängigkeiten. Volle Kontrolle über die eigenen Messdaten."],
+];
 ---
 
 <BaseLayout {metadata}>
-  <section class="relative overflow-hidden border-b border-rule">
-    <div class="grid-bg" aria-hidden="true"></div>
-    <div class="frame relative px-6 py-18 lg:py-24 max-md:px-5 max-md:py-14">
-      <p class="label"><b>[01]</b> Open Source Software</p>
-      <div class="mt-5 flex items-center gap-4">
-        <img src={Logo.src} alt="Metric Neo Logo" class="h-14 w-14" />
-        <h1 class="text-[clamp(38px,5.5vw,64px)] font-bold leading-[1.02] tracking-[-.05em]">
-          Metric<span class="text-cta">Neo</span>
-        </h1>
+  <Schema type="BlogPosting" data={{ title: metadata.title, description: metadata.description, url, author: siteConfig.author }} />
+  <Schema type="BreadcrumbList" data={{ breadcrumbs: [{ name: "Home", url: siteConfig.url }, { name: "Software", url: new URL("/software/metric-neo", siteConfig.url).href }, { name: "Metric Neo", url }] }} />
+
+  <section class="frame px-6 pb-10 pt-16 max-md:px-5 max-md:pb-6 max-md:pt-10">
+    <p class="text-[12px] text-smoke"><a href="/" class="hover:text-ink">Home</a> / <a href="/software/metric-neo" class="hover:text-ink">Software</a></p>
+    <h1 class="mt-6 max-w-[24ch] text-[clamp(34px,4.8vw,60px)] font-bold leading-[1.04] tracking-[-.05em]">Metric<span class="text-cta">Neo</span></h1>
+    <div class="mt-5">
+      <p class="max-w-[62ch] text-[18px] leading-7 text-steel max-md:text-[15px]">{metadata.description}</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule pt-5 text-[13px]">
+        <span class="font-bold text-ink">Daniel Wellermann</span>
+        <span class="text-smoke">Status: Alpha · Lizenz: MIT</span>
+        <span class="text-smoke">Windows · Linux (deb/rpm/pkg)</span>
+        <span class="ml-auto flex gap-3 max-md:ml-0">
+          <a class="btn btn-primary px-3 py-1.5 text-[12px]" href="https://github.com/dwellermann/metric-neo/releases/latest" target="_blank" rel="noopener noreferrer">Download ↗</a>
+          <button type="button" class="border border-rule px-3 py-1.5 text-[12px] text-steel hover:text-ink" data-copy-link={url}>Link kopieren</button>
+        </span>
       </div>
-      <p class="mt-6 max-w-[62ch] text-[16px] leading-7 text-steel">
-        Plattform für ballistische Messdaten am Schießstand: LMBR-Chronograph per RS232 auslesen,
-        mit Inventar verknüpfen und revisionssicher als JSON archivieren. Entwickelt für Linux —
-        läuft aber auch unter Windows.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a class="btn btn-primary" href="https://github.com/dwellermann/metric-neo/releases/latest" target="_blank" rel="noopener noreferrer">Download <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-ghost" href="https://github.com/dwellermann/metric-neo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      </div>
-      <p class="mt-5 text-[13px] text-smoke">MIT-Lizenz · Windows (.exe) · Ubuntu/Debian (.deb) · Fedora (.rpm) · Arch (.pkg.tar.zst)</p>
     </div>
   </section>
 
-  <section class="frame px-6 py-14 max-md:px-5 max-md:py-12">
-    <p class="label"><b>[02]</b> Funktionen</p>
-    <h2 class="mt-4 max-w-[24ch] text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.05] tracking-[-.04em]">Messdaten, die man versteht.</h2>
-    <div class="mt-10 grid gap-px border border-rule bg-rule md:grid-cols-2">
-      {features.map(([title, desc]) => (
-        <div class="bg-canvas p-6">
-          <h3 class="text-[15px] font-bold text-ink">{title}</h3>
-          <p class="mt-2 text-[14px] leading-6 text-steel">{desc}</p>
+  <section class="frame px-6 pb-20 max-md:px-5 max-md:pb-12">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,720px)_220px] lg:justify-between">
+      <article class="prose-runlog min-w-0">
+        <p>
+          Metric Neo liest LMBR-Chronographen per RS232 aus und verknüpft die Messungen mit einem
+          Inventar aus Waffen, Munition und Optiken. Alles lokal, alles nachvollziehbar — die Daten liegen
+          als JSON im selbst gewählten Verzeichnis.
+        </p>
+
+        <h2 id="funktionen">Funktionen</h2>
+        <ul>
+          {functions.map(([title, desc]) => (
+            <li><strong>{title}.</strong> {desc}</li>
+          ))}
+        </ul>
+
+        <h2 id="technik">Technik &amp; Design</h2>
+        <p>
+          Desktop-App mit Go-Backend und Web-Frontend auf <strong>Wails v3</strong>. Die UI baut auf
+          <strong>Vuetify0</strong> (headless) und dem <strong>Wellermann Design System</strong> —
+          dieselbe Designsprache wie diese Website (Tokens, Light/Dark, Inter + JetBrains Mono).
+        </p>
+        <p>Stack: <code>Go 1.26</code> <code>Wails v3</code> <code>Vue 3</code> <code>@vuetify/v0</code> <code>Wellermann DS</code> <code>JSON</code> <code>RS232</code></p>
+
+        <h2 id="installation">Installation</h2>
+        <p>Neueste Version: <a href="https://github.com/dwellermann/metric-neo/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a></p>
+        <ul>
+          <li><strong>Ubuntu/Debian:</strong> <code>sudo apt install ./metric-neo_*_ubuntu24_amd64.deb</code> (zieht <code>libwebkit2gtk-6.0-0</code> + <code>libgtk-4-0</code> automatisch)</li>
+          <li><strong>Fedora:</strong> <code>sudo dnf install metric-neo_*_fedora_amd64.rpm</code></li>
+          <li><strong>Arch:</strong> <code>sudo pacman -U metric-neo_*_arch_amd64.pkg.tar.zst</code> bzw. <code>sudo pacman -S webkitgtk-6.0 gtk4</code></li>
+          <li><strong>Windows:</strong> <code>.exe</code> direkt ausführen</li>
+        </ul>
+
+        <h2 id="build">Build aus dem Quellcode</h2>
+        <pre><code>go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
+cd software
+wails3 build        # Binary: software/bin/metric-neo
+./run.sh            # starten (auch ohne systemweites webkitgtk-6.0)</code></pre>
+
+        <h2 id="roadmap">Roadmap</h2>
+        <ul>
+          <li><strong>Ballistik-Rechner</strong> (Konzept in ADR 004): Trajektorie mit Drop, Winddrift und Click-Werten (MOA/cm auf 100 m) — direkt aus der gemessenen v0 einer Session</li>
+          <li>Chargennummer als Pflichtfeld bei Munition (Rückverfolgbarkeit)</li>
+          <li>Projekt-Website mit Doku &amp; Download-Seite</li>
+        </ul>
+        <p>
+          <a href="https://github.com/dwellermann/metric-neo" target="_blank" rel="noopener noreferrer">Repository ↗</a> ·
+          <a href="https://github.com/dwellermann/metric-neo/tree/main/docs" target="_blank" rel="noopener noreferrer">Doku &amp; ADRs ↗</a>
+        </p>
+      </article>
+
+      <aside class="h-fit lg:sticky lg:top-20">
+        <details class="border border-rule bg-tint p-4 lg:hidden">
+          <summary class="cursor-pointer text-[12px] font-bold text-ink">Auf dieser Seite</summary>
+          <ul class="mt-3 space-y-2 text-[13px]">{toc.map((h) => <li><a href={`#${h.slug}`} class="text-steel hover:text-ink">{h.text}</a></li>)}</ul>
+        </details>
+        <div class="hidden lg:block">
+          <p class="label">Auf dieser Seite</p>
+          <ul class="mt-3 space-y-3 text-[13px]">{toc.map((h) => <li><a href={`#${h.slug}`} class="text-steel hover:text-ink">{h.text}</a></li>)}</ul>
         </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="frame px-6 pb-16 max-md:px-5 max-md:pb-12">
-    <p class="label"><b>[03]</b> Technik</p>
-    <h2 class="mt-4 max-w-[24ch] text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.05] tracking-[-.04em]">Go, Wails v3, Wellermann-Design.</h2>
-    <p class="mt-6 max-w-[68ch] leading-7 text-steel">
-      Desktop-App mit Go-Backend und Web-Frontend (Wails v3). Die UI baut auf Vuetify0 (headless)
-      und dem Wellermann Design System auf — gleiche Designsprache wie diese Website.
-      Daten liegen als JSON im vom Nutzer gewählten Verzeichnis.
-    </p>
-    <ul class="mt-6 flex flex-wrap gap-2">
-      {stack.map((t) => (
-        <li class="border border-rule bg-tint px-3 py-1 text-[12px] font-semibold text-ink">{t}</li>
-      ))}
-    </ul>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a class="btn btn-primary" href="https://github.com/dwellermann/metric-neo" target="_blank" rel="noopener noreferrer">Repository ansehen <span aria-hidden="true">↗</span></a>
-      <a class="btn btn-ghost" href="https://github.com/dwellermann/metric-neo/tree/main/docs" target="_blank" rel="noopener noreferrer">Doku & ADRs <span aria-hidden="true">↗</span></a>
+      </aside>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  document.querySelector<HTMLButtonElement>("[data-copy-link]")?.addEventListener("click", async (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copyLink ?? location.href);
+      button.textContent = "Kopiert";
+    } catch {
+      button.textContent = "Link markieren";
+    }
+  });
+</script>
