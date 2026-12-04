@@ -30,10 +30,10 @@ const functions = [
 
 <BaseLayout {metadata}>
   <Schema type="BlogPosting" data={{ title: metadata.title, description: metadata.description, url, author: siteConfig.author }} />
-  <Schema type="BreadcrumbList" data={{ breadcrumbs: [{ name: "Home", url: siteConfig.url }, { name: "Software", url: new URL("/software/metric-neo", siteConfig.url).href }, { name: "Metric Neo", url }] }} />
+  <Schema type="BreadcrumbList" data={{ breadcrumbs: [{ name: "Home", url: siteConfig.url }, { name: "Software", url: new URL("/software", siteConfig.url).href }, { name: "Metric Neo", url }] }} />
 
   <section class="frame px-6 pb-10 pt-16 max-md:px-5 max-md:pb-6 max-md:pt-10">
-    <p class="text-[12px] text-smoke"><a href="/" class="hover:text-ink">Home</a> / <a href="/software/metric-neo" class="hover:text-ink">Software</a></p>
+    <p class="text-[12px] text-smoke"><a href="/" class="hover:text-ink">Home</a> / <a href="/software" class="hover:text-ink">Software</a></p>
     <h1 class="mt-6 max-w-[24ch] text-[clamp(34px,4.8vw,60px)] font-bold leading-[1.04] tracking-[-.05em]">Metric<span class="text-cta">Neo</span></h1>
     <div class="mt-5">
       <p class="max-w-[62ch] text-[18px] leading-7 text-steel max-md:text-[15px]">{metadata.description}</p>

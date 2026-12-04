@@ -35,7 +35,7 @@ export const siteConfig = {
     { text: "Home", href: "/" },
     //  { text: "About", href: "/about" },
     //    { text: "Services", href: "/services" },
-    { text: "Software", href: "/software/metric-neo" },
+    { text: "Software", href: "/software" },
     { text: "Blog", href: "/blog" },
     { text: "Kontakt", href: "/contact" },
     //    { text: "Widgets", href: "/widgets" },
