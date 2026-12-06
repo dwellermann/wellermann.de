@@ -6,7 +6,7 @@ import { siteConfig } from "../../config/site";
 const metadata = {
   title: "Metric Neo — Offline-Chronograph-Plattform",
   description:
-    "Metric Neo: Offline-first Desktop-App für LMBR-Chronographen (RS232) mit Inventar-Verwaltung, Session-Statistiken und JSON-Audit-Trail. Go + Wails v3 + Vue + Wellermann Design System. MIT-Lizenz.",
+    "Metric Neo: Offline-first Desktop-App für LMBR-Chronographen (RS232) mit Inventar-Verwaltung, Session-Statistiken und JSON-Audit-Trail. Go + Wails v3 + Vue + Wellermann Design System. GPL-3.0.",
 };
 
 const url = new URL(Astro.url.pathname, siteConfig.url).href;
@@ -39,7 +39,7 @@ const functions = [
       <p class="max-w-[62ch] text-[18px] leading-7 text-steel max-md:text-[15px]">{metadata.description}</p>
       <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule pt-5 text-[13px]">
         <span class="font-bold text-ink">Daniel Wellermann</span>
-        <span class="text-smoke">Status: Alpha · Lizenz: MIT</span>
+        <span class="text-smoke">Status: Alpha · Lizenz: GPL-3.0</span>
         <span class="text-smoke">Windows · Linux (deb/rpm/pkg)</span>
         <span class="ml-auto flex gap-3 max-md:ml-0">
           <a class="btn btn-primary px-3 py-1.5 text-[12px]" href="https://github.com/dwellermann/metric-neo/releases/latest" target="_blank" rel="noopener noreferrer">Download ↗</a>
