@@ -2,7 +2,7 @@
 title: 'Vom Prompt zu Bauzeichnung(3D)'
 description: 'Über 20 Jahre am Bau, aber rudimentäre CAD-Kenntnisse: Ein Praxis-Test mit BIMCraft, Goose, MCP und den wahren Kosten von Gemini 4 Hydrogen und Mistral Large.'
 pubDate: 2026-11-21
-image: "/blogs/bimcraft-efh-hero.png"
+image: "/blog/bimcraft-efh-hero.png"
 tags: ['BIM', 'Open Source', 'KI', 'MCP', 'Goose', 'BIMCraft', 'CachyOS']
 author: "Daniel Wellermann"
 ---

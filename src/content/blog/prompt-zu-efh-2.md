@@ -1,8 +1,8 @@
 ---
 title: 'Vom Prompt zu Bauzeichnung (Teil 2): Software-Konzepte für die Entwurfsphase'
-description: 'Warum herkömmliche KI-Chatbots beim Entwerfen scheitern – und wie wir Konzepte aus der modernen Programmierung sauber in die Bauzeichnung übertragen haben.'
+description: 'Warum herkömmliche KI-Chatbots beim Entwerfen scheitern – und wie ich Konzepte aus der modernen Programmierung sauber in die Bauzeichnung übertragen habe.'
 pubDate: 2026-11-25
-image: "/blogs/bim-konzept-hero.png"
+image: "/blog/bim-konzept-hero.png"
 tags: ['BIM', 'Open Source', 'KI', 'MCP', 'Architektur', 'Workflow']
 author: "Daniel Wellermann"
 ---
@@ -11,7 +11,7 @@ author: "Daniel Wellermann"
 
 In Teil 1 stand das erste Einfamilienhaus zwar als 3D-Modell in **BIMCraft**, aber der Weg dorthin hatte im Alltag noch zu viel Reibung. Das verwendete Desktop-Setup war beim Modellwechsel zu starr, kannte neue Modelle oft zu spät und bremste den kreativen Fluss aus.
 
-Auf der Suche nach einer besseren Lösung habe ich zunächst ein anderes Open-Source-CAD-System getestet, das auf dem Papier extrem stark aussieht – und bin dann auf einen ganz anderen Gedanken gekommen: **Statt auf das perfekte „Bau-KI-Tool“ zu warten, haben wir Konzepte aus der modernen Softwareentwicklung direkt in die Bauzeichnung und Entwurfsphase gebracht.** Das Ergebnis war der eigentliche Durchbruch.
+Auf der Suche nach einer besseren Lösung habe ich zunächst ein anderes Open-Source-CAD-System getestet, das auf dem Papier extrem stark aussieht – und bin dann auf einen ganz anderen Gedanken gekommen: **Statt auf das perfekte „Bau-KI-Tool“ zu warten, habe ich Konzepte aus der modernen Softwareentwicklung direkt in die Bauzeichnung und Entwurfsphase gebracht.** Das Ergebnis war der eigentliche Durchbruch.
 
 ## Problemstellung
 
@@ -35,14 +35,14 @@ Auch ein Blick auf klassische Dokumenten-Plattformen oder reine Text-Modelle ohn
 
 ## Der Durchbruch: Moderne Programmier-Konzepte im Bau-Entwurf
 
-In der Softwareentwicklung arbeitet man mit KI längst nicht mehr über einfache Frage-Antwort-Chats. Dort nutzt man strukturierte Agenten, klare Rollen und harte Prüfregeln. Genau diese Mechanismen haben wir auf **BIMCraft** und den Bau-Entwurf übertragen:
+In der Softwareentwicklung arbeitet man mit KI längst nicht mehr über einfache Frage-Antwort-Chats. Dort nutzt man strukturierte Agenten, klare Rollen und harte Prüfregeln. Genau diese Mechanismen habe ich auf **BIMCraft** und den Bau-Entwurf übertragen:
 
 1. **Das Entwurfs-Gate (Erst fragen, dann zeichnen):**
-   Genauso wie ein sauberer Entwicklungs-Agent zuerst Anforderungen klärt, bevor eine Zeile Code entsteht, ist unser Bau-Workflow jetzt hart verriegelt. Bei jedem neuen Gebäude muss die KI zuerst den aktuellen Projektstand prüfen, **3 bis 5 gezielte Fach-Rückfragen** (zu Raumgrößen, Treppenform, Fensterproportionen oder Ausrichtung) über ein strukturiertes Auswahlmenü stellen und einen Plan vorlegen. Erst nach bewusster Freigabe wird gezeichnet.
+   Genauso wie ein sauberer Entwicklungs-Agent zuerst Anforderungen klärt, bevor eine Zeile Code entsteht, ist mein Bau-Workflow jetzt hart verriegelt. Bei jedem neuen Gebäude muss die KI zuerst den aktuellen Projektstand prüfen, **3 bis 5 gezielte Fach-Rückfragen** (zu Raumgrößen, Treppenform, Fensterproportionen oder Ausrichtung) über ein strukturiertes Auswahlmenü stellen und einen Plan vorlegen. Erst nach bewusster Freigabe wird gezeichnet.
 2. **Strikte Rollen-Trennung ohne Funktionsverlust:**
    Statt eines überladenen Alleskönners arbeitet der Entwurfs-Assistent in einer fokussierten Rolle – alles, was ablenkt, bleibt abgeschaltet. Gleichzeitig lassen sich verschiedene Aufgabenbereiche sauber nach Projektkontext trennen, sodass Entwicklung und Bauplanung sich gegenseitig nicht stören.
 3. **Live-Regelwerk & Zero-Friction:**
-   Änderungen an unseren Bau-Leitlinien greifen sofort im laufenden Betrieb ohne Neustart. Und statt vor jeder einzelnen Wand um Erlaubnis zu fragen, laufen geprüfte Modell-Befehle sauber gebündelt durch – während hängende Schnittstellen direkt aus der Oberfläche heraus neu initialisiert werden können.
+   Änderungen an meinen Bau-Leitlinien greifen sofort im laufenden Betrieb ohne Neustart. Und statt vor jeder einzelnen Wand um Erlaubnis zu fragen, laufen geprüfte Modell-Befehle sauber gebündelt durch – während hängende Schnittstellen direkt aus der Oberfläche heraus neu initialisiert werden können.
 
 ![Strukturiertes Rückfrage-Menü in der Entwurfsphase vor dem ersten Zeichenbefehl](/blog/entwurf-rueckfragen.png)
 
@@ -61,25 +61,4 @@ Bei diesem Schritt ist mir noch etwas Grundlegendes klar geworden:
 
 Auf dem Papier klingen viele neue KI- und CAD-Systeme beeindruckend – aber in der Praxis entscheidet das Zusammenspiel aus sauberer Geometrie und einem disziplinierten Entwurfs-Prozess. Mit diesem Fundament steht der Unterbau jetzt bombenfest.
 
-Als Nächstes wartet damit endlich der Schritt in die echte Praxis: **wiederverwendbare Bauteil-Familien**, **eigene Rechen-Schnittstellen im Hintergrund** – und die spannende Frage, wie sauber wir die **DIN 276** direkt an das Modell bekommen.
-
-
-Angepasste Screenshot-Tipps (ohne das Geheimnis zu verraten!)
-
-Damit auf den Bildern weder OpenCode noch OCD im Namen sichtbar werden, empfiehlt sich ein kleiner Zuschnitt (Crop) oder kurzes Verpixeln der Titelleiste:
-
-    /blogs/bim-konzept-hero.png (Titelbild):
-
-        Motiv: Rechts das fertige 3D-Haus in BIMCraft, links ein zugeschnittener Ausschnitt deines Agenten-Chats im Bau-Modus (ohne Fenstertitel/App-Logo oben, sodass man nur die clevere Interaktion sieht).
-
-    /blog/cad-alternative-test.png (Der anonyme Vergleich):
-
-        Motiv: Ausschnitt aus der 3D-/Grundriss-Ansicht mit den verschobenen Wänden – oben den Programmnamen abschneiden/unkenntlich machen, sodass man nur die fehlerhafte Geometrie + Vorschau-Banner erkennt.
-
-    /blog/entwurf-rueckfragen.png (Das „Entwurfs-Gate“):
-
-        Motiv: Ein enger Screenshot nur von dem Auswahl-Widget mit den 3–5 Bau-Rückfragen (Treppenform, Fenstergrößen, Raummaße). Das sieht extrem professionell aus und verrät trotzdem nicht, welches Programm dahintersteckt.
-
-    /blog/bimcraft-ergebnis-workflow.png (Saubere Ausführung):
-
-        Motiv: Ein Ausschnitt der laufenden Bau-Schritte (ausgeführte Wand-/Raum-Befehle) neben dem Ergebnis in BIMCraft – wieder eng zugeschnitten auf den Ablauf statt auf die Menü-Leiste.
+Als Nächstes wartet damit endlich der Schritt in die echte Praxis: **wiederverwendbare Bauteil-Familien**, **eigene Rechen-Schnittstellen im Hintergrund** – und die spannende Frage, wie sauber ich die **DIN 276** direkt an das Modell bekomme.
