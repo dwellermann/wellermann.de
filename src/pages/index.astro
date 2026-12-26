@@ -7,39 +7,39 @@ import { siteConfig } from "../config/site";
 const metadata = {
   title: siteConfig.name,
   description:
-    "Die persönliche Website von Daniel Wellermann: BIM-Koordinator und Entwickler mit Interesse an digitalen Bauprozessen, IFC, GNU/Linux, Open Source und eigenen technischen Projekten.",
+    "Die persönliche Website von Daniel Wellermann: Metallbauer, Polier, BIM-Koordinator und Entwickler mit Fokus auf OpenBIM, IFC-Rohdaten, GNU/Linux, Self-Hosting und praxistaugliche Automatisierung.",
   ignoreTitleTemplate: true,
 };
 
 const topics = [
   {
-    title: "GNU/Linux & Infrastruktur",
-    description:
-      "Auf Servern und am Desktop setze ich Debian, Ubuntu und Arch ein. Mich beschäftigen Self-Hosting, Automatisierung und Systeme, die mir gehören und nachvollziehbar bleiben. Keine blinde Cloud-Abhängigkeit.",
-  },
-  {
     title: "Digitale Bauprozesse (BIM)",
     description:
-      "Als BIM-Koordinator und Entwickler arbeite ich mit strukturierten Informationen. Ich entwickle Werkzeuge und Prozesse, die IFC-Rohdaten im Planungs- und Baualltag wirklich nutzbar machen.",
+      "Als BIM-Koordinator und Entwickler arbeite ich mit strukturierten Informationen. Wenn nötig, entwickle ich Werkzeuge und Prozesse, die IFC-Rohdaten im Planungs- und Baualltag wirklich nutzbar machen – egal ob als Ersteller oder Ausführender von AIA und BAP.",
   },
   {
-    title: "Technik trifft Handwerk",
+    title: "Kurze Wege ganz privat: Büro trifft Werkstatt",
     description:
-      "Unser Haus ist ein Experimentierfeld: Oben entstehen Konzepte, Ideen oder Code – unten in der Werkstatt wird gebaut und getestet, ob das Ganze auch in der Realität funktioniert.",
+      "Oben das Büro mit zwei Arbeitsplätzen, unten die Werkstatt mit Drehbank und 3D-Drucker – direkt über eine Treppe verbunden. Vom digitalen Entwurf über den Prototyp bis zum fertigen Bauteil: extrem kurze Wege. Glaubst du nicht? Lass uns connecten, ich zeig’s dir.",
+  },
+  {
+    title: "GNU/Linux, Doku & Automatisierung",
+    description:
+      "Auf Servern und am Desktop setze ich auf Linux. Mich beschäftigen Self-Hosting, nachvollziehbare Systeme und saubere Dokumentation – denn am Ende entscheidet nicht der Chat, sondern Doku und Betriebssicherheit.",
   },
 ];
 
 const principles = [
-  ["Infrastruktur unter eigener Kontrolle", "Proxmox, LXC und Linux bilden mein Fundament. Für Container setze ich bevorzugt auf Podman und Quadlets. Entscheidend ist eine zuverlässige und nachvollziehbare Lösung."],
-  ["Selbst hosten. Selbst entscheiden.", "Self-Hosting ist für mich kein Trend, sondern seit 20 Jahren Haltung. Es gibt mir Kontrolle darüber, wo meine Daten liegen. Open Source ist dafür oft die beste Grundlage."],
-  ["Rohdaten sind geil, BIM auch.", "IFC-Modelle sind für mich keine bunten 3D-Bilder, sie sind Datenbanken. Ich mache die Rohdaten für Planung, Ausführung und Betrieb nutzbar."],
-  ["Code ist Werkzeug, kein Selbstzweck", "Ich entwickle gern mit JavaScript, Go, Bash oder Python. Entscheidend ist zuerst die fachliche Aufgabe: Welche Information oder welcher Ablauf soll besser funktionieren?"],
+  ["Mit offenen Formaten kämpfen gelernt", "Seit ich 15 bin, arbeite ich mit Linux und offenen Standards. Wer so groß geworden ist, fürchtet keine IFC-Rohdaten – und IFC ist am Ende auch nur ein offener Standard von vielen. Richtig angewendet, sind sie der Motor für Kalkulation, Terminplanung und Baustelle."],
+  ["Automatisierung, Deployment & Security", "Lange bevor alle auf KI gesetzt haben, habe ich mir im Hobby Deployment-Automatisierung und Security draufgeschafft. Genau das zahlt sich heute extrem aus: Ein Chat schlägt dir sofort Docker vor, und Secrets kippt man unbedacht in irgendeinen Agenten. Mit Ansible, sauberem Secret-Handling und Podman samt Quadlets direkt in systemd baue ich lieber Systeme, die ich wirklich im Griff habe."],
+  ["Eigene Infrastruktur statt Blackbox", "Self-Hosting mit Proxmox, LXC und Linux ist für mich seit 20 Jahren Haltung. Ich verlasse mich ungern auf fremde Clouds oder teure Blackbox-Versprechen – Systeme müssen dokumentiert, nachvollziehbar und unter eigener Kontrolle bleiben."],
 ];
 
 const questions = [
   ["Ist BIM nur für Großprojekte sinnvoll?", "BIM ist kein Hype, sondern digitales Handwerk. Ich nutze IFC-Rohdaten, um Fehler virtuell zu lösen, bevor sie auf der Baustelle echtes Geld kosten. Saubere IFCs gibt es auch ohne riesige Bürokratie."],
   ["Was haben Metallbau und Softwareentwicklung gemeinsam?", "In beiden Bereichen muss ich erst verstehen, was gebraucht wird, dann sauber planen und das Ergebnis prüfen. Ob Stahlträger oder Code: Die Denkweise ist dieselbe. Handwerk ist Logik zum Anfassen."],
   ["Cloud, vServer oder Hardware im Keller?", "Kommt darauf an, was ich erreichen will. Sensible Daten bleiben im eigenen Haus, Dienste mit hoher Erreichbarkeit kommen auf gemietete Server – aber unter meiner Kontrolle. Backups und Updates gehören automatisiert."],
+  ["KI im Bauwesen: Hype oder echtes Werkzeug?", "Es kommt darauf an, wie man sie einsetzt. Die Baubranche braucht nicht das hundertste E-Mail-Sortier-Tool und keine teuren Blackbox-Versprechen von der Stange. Entscheidend ist, echte Disziplin aus der Softwareentwicklung – klare Regeln, schlanke MCP-Server, sichere Datenflüsse und bewusste Token-Nutzung – sauber in reale Bauprozesse zu übersetzen."],
 ];
 ---
 
@@ -52,9 +52,9 @@ const questions = [
         Verstehen.<br />Planen.<br /><span class="text-cta">Umsetzen.</span>
       </h1>
       <p class="mt-7 max-w-[58ch] text-[16px] leading-7 text-steel">
-        20 Jahre Baubranche treffen auf 20 Jahre GNU/Linux. Heute verbinde ich beides: Theorie und Machen. Ich muss Dinge umsetzen, sonst kann ich nicht schlafen.
+        20 Jahre Bau treffen auf 20 Jahre Linux. Ich verbinde Handwerk, BIM und eigene Tools zu Lösungen, die einfach funktionieren.
       </p>
-      <p class="mt-5 text-[13px] text-smoke">Gelernter Metallbauer · BIM-Koordinator · Entwickler</p>
+      <p class="mt-5 text-[13px] text-smoke">Metallbauer · Polier · BIM-Koordinator & Entwickler</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a class="btn btn-primary" href="/blog">Zum Blog <span aria-hidden="true">-&gt;</span></a>
         <a class="btn btn-ghost" href="https://github.com/dwellermann" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -65,7 +65,6 @@ const questions = [
   <section class="frame px-6 py-20 max-md:px-5 max-md:py-14">
     <p class="label"><b>[02]</b> Beruf, Projekte und Neugier</p>
     <h2 class="mt-4 max-w-[18ch] text-[clamp(32px,4.2vw,52px)] font-bold leading-[1.04] tracking-[-.045em]">Womit ich mich beschäftige</h2>
-    <p class="mt-4 max-w-[62ch] leading-7 text-steel">Kein Bullshit, sondern die Themen, in denen ich wirklich tief drinstecke.</p>
     <ul class="mt-10 grid border border-rule md:grid-cols-3">
       {topics.map((topic, index) => (
         <li class:list={["p-6", index > 0 && "border-t border-rule md:border-t-0 md:border-l"]}>
@@ -85,7 +84,7 @@ const questions = [
       <div>
         <p class="label"><b>[03]</b> Digitales Handwerk</p>
         <h2 class="mt-4 text-[clamp(30px,4vw,48px)] font-bold tracking-[-.045em]">Probleme. Technik. Lösungen.</h2>
-        <p class="mt-5 max-w-[60ch] leading-7 text-steel">Ich nenne es nicht IT-Services, ich nenne es Problemlösung. Ich verbinde mein Handwerk mit digitalen Werkzeugen: vom Auswerten von IFC-Daten bis zu Infrastruktur-Lösungen, die im Alltag funktionieren.</p>
+        <p class="mt-5 max-w-[60ch] leading-7 text-steel">Was mit 15 im eigenen Zimmer mit GNU/Linux begann, ist heute mein stärkster beruflicher Hebel. Erst habe ich das Bauhandwerk von der Pike auf gelernt – als Metallbauer und über sieben Jahre als Polier auf der Baustelle. Irgendwann habe ich die Logik aus meinem Linux-Hobby mit der Realität draußen verbunden: ein Quereinstieg ins BIM-Management mit vollem Erfolg. Leidenschaft für IT trifft auf echte Expertise im Hochbau – für mich der perfekte Match. Ich liebe heute mehr denn je, was ich beruflich mache: BIM-Koordination und Entwicklung.</p>
         <ul class="mt-8 border-t border-rule">
           {principles.map(([title, description], index) => (
             <li class="grid gap-3 border-b border-rule py-5 sm:grid-cols-[3ch_1fr]">
@@ -119,7 +118,7 @@ const questions = [
         <div class="mt-6 max-w-[66ch] space-y-5 leading-7 text-steel">
           <p>Mit 15 habe ich GNU/Linux für mich entdeckt. Mit 17 habe ich mein erstes PHP-Liga-System für Counter-Strike 1.6 gehostet. Ich habe Nächte durchgetestet, Feedback gegeben und anderen in Foren geholfen.</p>
           <p>Community besteht nicht nur aus Elite-Codern, sondern aus Menschen, die dokumentieren, testen und Fragen beantworten. Dieses offene Wissen ist das Fundament moderner IT.</p>
-          <p>Meine Tools und Configs auf GitHub sind mein Respekt an dieses Handwerk und an jeden, der Wissen teilt, statt es einzusperren.</p>
+          <p>Meine Tools und Configs auf GitHub sind mein Respekt an dieses Handwerk und an jeden, der Wissen teilt, statt es einzusperren. Dabei hilft mir auch ein solides Verständnis von Open-Source-Lizenzen – gerade heute beim KI-Scripting und beim Bau eigener Tools ist es entscheidend zu wissen, welche Bausteine man wie sauber kombinieren darf.</p>
         </div>
         <a class="btn btn-ghost mt-8" href="https://github.com/dwellermann" target="_blank" rel="noopener noreferrer">Mein Herzblut auf GitHub <span aria-hidden="true">↗</span></a>
       </div>
