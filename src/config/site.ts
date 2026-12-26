@@ -3,7 +3,7 @@ import ogImage from "../assets/og-image.png";
 export const siteConfig = {
   name: "Daniel Wellermann",
   description:
-    "Internetpräsenz von Daniel Wellermann, BIM-Koordinator und Entwickler aus Velen. Experte für DESITE MD/VDC Manager, IFC, BIM-Prozesse, Softwareentwicklung im Bauwesen, Linux, Open Source, 3D-Druck und Home-Server-Infrastruktur.",
+    "Internetpräsenz von Daniel Wellermann aus Velen: Metallbauer, Polier, BIM-Koordinator und Entwickler. Fokus auf OpenBIM (IFC-Rohdaten), DESITE-Erweiterungen, Bau-Automatisierung, GNU/Linux, Deployment & Security, Open Source, 3D-Druck und praxistaugliche KI-Workflows (MCP).",
   url: "https://wellermann.de",
   lang: "de-DE",
   locale: "de_DE",
